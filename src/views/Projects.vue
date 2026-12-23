@@ -7,8 +7,6 @@ import cityspot from "../assets/svetlozar-radev-cityspot.webp";
 import plantspot from "../assets/plantspot.webp";
 import malini from "../assets/malini.png";
 import zdravets from "../assets/zdravets.webp";
-import miro from "../assets/barber.png";
-import shopping from "../assets/shopping-list-app.png";
 
 // Активният таб в момента
 const activeTab = ref("all");
@@ -37,14 +35,14 @@ const projects = ref([
   },
   {
     title: "PlantSpot BG",
-    description: "Сензор и приложение за грижа за растенията. Следиш влажността на почвата и разбираш кога е време за поливане.",
+    description: "Приложение за грижа за растенията, което съчетава измервания от сензори с AI анализ на нуждите на конкретния вид.",
     image: plantspot,
     link: "https://plantspotbg.com/",
     btnText: "Преглед на сайта →",
     category: "vue",
     badge: "IoT",
     badgeColor: "#42b883",
-    tags: ["Vue 3", "Node.js", "ESP32"],
+    tags: ["Vue 3", "Node.js", "ESP32", "OpenAI API"],
   },
   {
     title: "Malini",
@@ -96,7 +94,7 @@ const projects = ref([
   },
   {
     title: "CitySpot BG",
-    description: "Виж свободните паркоместа в реално време.",
+    description: "Интерактивна карта на свободните паркоместа, която следва GPS позицията на потребителя в реално време.",
     image: cityspot,
     icon: null,
     link: "https://cityspotbg.com/",
@@ -104,37 +102,7 @@ const projects = ref([
     category: "vue",
     badge: "Vue.js PWA",
     badgeColor: "#42b883",
-    tags: ["Vue 3", "PWA", "Local Storage"],
-  },
-  {
-    title: "Списък за пазаруване",
-    description: "Приложение за създаване на списък с продукти и добавяне на покупки в движение.",
-    image: shopping,
-    link: "https://svetlozarr.sg-host.com/",
-    btnText: "Преглед на приложението →",
-    category: "vue",
-    badge: "PWA",
-    badgeColor: "#42b883",
-    tags: ["Vue", "PWA"],
-  },
-  {
-    title: "Miro Boev – BarberShop",
-    description: "Сайт на бръснарница с възможност за онлайн записване на час.",
-    image: miro,
-    category: "web",
-    badge: "Бизнес сайт",
-    badgeColor: "#21759b",
-    tags: ["Онлайн резервации"],
-  },
-  {
-    title: "Домашен майстор",
-    description: "Платформа за намиране на майстор според вида на ремонта и местоположението.",
-    icon: "mdi-tools",
-    iconColor: "#00ff88",
-    category: "web",
-    badge: "Услуги",
-    badgeColor: "#21759b",
-    tags: ["Търсене", "Филтри по местоположение"],
+    tags: ["Vue 3", "TypeScript", "Leaflet", "Firebase"],
   },
 ]);
 
