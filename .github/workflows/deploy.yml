@@ -1,0 +1,80 @@
+name: Build and deploy
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - uses: actions/upload-artifact@v4
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        with:
+          name: website
+          path: dist/
+          if-no-files-found: error
+          retention-days: 1
+
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    concurrency: production-ftp
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: website
+          path: dist
+      - name: Upload website via FTP
+        env:
+          DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+        run: |
+          python3 - <<'PY'
+          import os
+          from ftplib import FTP, error_perm
+          from pathlib import Path
+
+          for key in ("DEPLOY_PATH", "FTP_PASSWORD", "FTP_SERVER", "FTP_USERNAME"):
+              if not os.environ.get(key, "").strip():
+                  raise SystemExit(f"Missing secret {key}")
+
+          root = Path("dist")
+          index = root / "index.html"
+          if not index.is_file():
+              raise SystemExit("Missing dist/index.html")
+
+          with FTP(os.environ["FTP_SERVER"], timeout=60) as ftp:
+              ftp.login(os.environ["FTP_USERNAME"], os.environ["FTP_PASSWORD"])
+              ftp.cwd(os.environ["DEPLOY_PATH"])
+              paths = sorted(path for path in root.rglob("*") if path != index)
+              # Publish the entry point after all referenced assets.
+              for path in paths + [index]:
+                  remote = path.relative_to(root).as_posix()
+                  if path.is_dir():
+                      try:
+                          ftp.mkd(remote)
+                      except error_perm:
+                          current = ftp.pwd()
+                          ftp.cwd(remote)
+                          ftp.cwd(current)
+                  else:
+                      with path.open("rb") as source:
+                          ftp.storbinary("STOR " + remote, source)
+          PY
