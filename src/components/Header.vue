@@ -1,113 +1,83 @@
 <script setup>
-import { watch, reactive, computed, ref, onMounted, onUnmounted } from "vue";
+import { ref, computed } from "vue";
 import { useGoTo } from "vuetify";
-const scrollIndex = ref(0);
-
-const scrollTo = (index) => {
-  scrollIndex.value = index;
-  window.scrollTo(100, window.innerHeight * index);
-};
 
 const goTo = useGoTo();
-
-const options = computed(() => {
-  return {
-    container: "#goto-container-example",
-    duration: 100,
-    easing: "easeInOutCubic",
-    offset: 0,
-  };
-});
-
 const drawer = ref(false);
+
+const options = computed(() => ({
+  duration: 400,
+  easing: "easeInOutCubic",
+  offset: -20,
+}));
+
+const menuItems = [
+  { title: "Начало", target: "#main" },
+  { title: "Проекти", target: "#projects" },
+  { title: "Пътят ми", target: "#education" },
+  { title: "Умения", target: "#quantities" },
+  { title: "Сертификати", target: "#certificates" },
+];
 </script>
+
 <template>
-  <div
-    id="header"
-    style="height: 150px; background-color: #cdf7cd"
-    class="d-flex align-center main"
-  >
-    <v-toolbar class="d-none d-sm-flex" elevation="24">
-      <h1 class="ml-15" innerText="<> </>"></h1>
-      <v-spacer></v-spacer>
-      <v-btn @click="goTo('#education', options)"><h2>Education</h2></v-btn>
-      <v-btn @click="goTo('#quantities', options)"><h2>Qualities</h2> </v-btn>
-      <v-btn @click="goTo('#certificates', options)"
-        ><h2>Certificates</h2></v-btn
-      >
-      <!-- <v-btn @click="goTo('#projects', options)"><h2>Projects</h2></v-btn> -->
-      <v-btn href="https://github.com/RadevSvetlozar" target="_blank"
-        ><h2>Github</h2></v-btn
-      >
+  <!-- Модерен фиксиран или плаващ хедър -->
+  <v-toolbar flat color="transparent" class="px-4 py-2 border-b border-neutral-800" height="80">
+    <div class="text-h5 font-weight-black text-neon">
+      <span class="text-white">Svetlozar Radev.</span>com
+    </div>
 
-      <v-spacer></v-spacer>
-    </v-toolbar>
-    <v-toolbar class="d-flex d-sm-none">
-      <v-btn icon @click="drawer = !drawer">
-        <v-icon>mdi-menu</v-icon>
+    <v-spacer></v-spacer>
+
+    <!-- Desktop Меню -->
+    <div class="d-none d-md-flex align-center gap-4">
+      <v-btn
+        v-for="item in menuItems"
+        :key="item.title"
+        variant="text"
+        class="text-capitalize font-weight-medium text-body-1"
+        @click="goTo(item.target, options)"
+      >
+        {{ item.title }}
       </v-btn>
-      <div class="ml-5">
-        <h3 class="font-style">Svetlozar Radev - Personal website</h3>
-        <h4 innerText="<> </>"></h4>
-      </div>
-    </v-toolbar>
+      <v-btn
+        prepend-icon="mdi-github"
+        variant="outlined"
+        color="#00ff88"
+        href="https://github.com/RadevSvetlozar"
+        target="_blank"
+        class="text-capitalize"
+      >
+        Github
+      </v-btn>
+    </div>
 
-    <v-navigation-drawer
-      @click="drawer = false"
-      class="d-flex d-sm-none"
-      v-model="drawer"
-      persistent
-    >
-      <div style="display: flex; flex-direction: column; align-items: start">
-        <h1>Svetlozar Radev</h1>
-        <h2>Personal website</h2>
-        <h1 class="mt-4" innerText="<> </>"></h1>
-        <v-spacer></v-spacer>
-        <v-btn width="100%" class="mt-4" @click="goTo('#education', options)"
-          ><h2>Education</h2></v-btn
-        >
-        <v-btn width="100%" class="mt-4" @click="goTo('#quantities', options)"
-          ><h2>Qualities</h2>
-        </v-btn>
-        <v-btn width="100%" class="mt-4" @click="goTo('#certificates', options)"
-          ><h2>Certificates</h2></v-btn
-        >
-        <!-- <v-btn width="100%" class="mt-4" @click="goTo('#projects', options)"
-          ><h2>Projects</h2></v-btn
-        > -->
-        <v-btn
-          width="100%"
-          class="mt-4"
-          href="https://github.com/RadevSvetlozar"
-          target="_blank"
-          ><h2>Github</h2></v-btn
-        >
-      </div>
-    </v-navigation-drawer>
-    <v-btn
-      style="position: fixed; right:10%; bottom: 30px;z-index:3;"
-      color="#F2E3D8"
-      size="x-large"
-      icon="mdi-arrow-up-bold-circle-outline"
-      @click="goTo('#header', options)"
-    >
+    <!-- Mobile Бутон -->
+    <v-btn icon class="d-md-none" @click="drawer = !drawer">
+      <v-icon>mdi-menu</v-icon>
     </v-btn>
-  </div>
+  </v-toolbar>
+
+  <!-- Mobile Drawer -->
+  <v-navigation-drawer v-model="drawer" temporary location="right" color="#0B0F17">
+    <v-list class="pa-4">
+      <v-list-item
+        v-for="item in menuItems"
+        :key="item.title"
+        @click="goTo(item.target, options); drawer = false"
+        class="my-2"
+      >
+        <v-list-item-title class="text-h6">{{ item.title }}</v-list-item-title>
+      </v-list-item>
+    </v-list>
+  </v-navigation-drawer>
 </template>
 
 <style scoped>
-.main{
-  background: rgb(207,241,181);
-background: linear-gradient(90deg, rgba(207,241,181,1) 0%, rgba(173,206,132,1) 46%, rgba(207,241,181,1) 95%);
+.text-neon {
+  color: #00ff88; /* Акцентно Енергийно Зелено */
 }
-.font-style {
-  font-family: "New Amsterdam", sans-serif;
-  font-weight: 400;
-  font-style: normal;
-}
-h2 {
-  font-family: "New Amsterdam", sans-serif;
-  font-weight: 400;
-  font-style: normal;
+.gap-4 {
+  gap: 16px;
 }
 </style>

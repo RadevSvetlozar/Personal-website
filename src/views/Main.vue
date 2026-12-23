@@ -1,176 +1,115 @@
 <script setup>
-import {computed} from 'vue'
-import { useDisplay } from "vuetify";
-const display = useDisplay();
-console.log(display.lgAndUp)
-
-const lgAndUp = computed(() => {
-  return display.lgAndUp
-})
-
-const image = computed(() => {
-  return new URL(
-          `../assets/profile.jpg`,
-          import.meta.url
-        ).href;
-})
+import profileImg from "../assets/profile.jpg";
 </script>
 
 <template>
-  <v-card
-    id="main"
-    elevation="10"
-    rounded="14"
-    height="70vh"
-    max-height="700px"
-    class="mt-3 mb-3 main"
-  
-  >
-  
-    <div class="d-none d-md-flex">
-      <v-card  class="trapezoid1 d-flex">
-        <div class="name" style="top: 150px; right: 30%">
-          <h3>Hello, I am</h3>
-          <h1>Svetlozar Radev</h1>
-          <h3>Full-Stack Developer</h3>
-        </div>
+  <v-container fluid class="px-4 py-10 main-wrapper">
+    <section id="main" class="mx-auto" style="max-width: 1200px;">
 
-        <v-img
-          class="image"
-           style="top: 150px; right: 3%"
-             :src="image"
-        >
-        </v-img>
-      </v-card>
+      <v-row align="center" justify="space-between">
 
-      <v-card color="#F2E3D8" class="trapezoid2"
-        ><div class="slogan">
-          <h4>Work hard,</h4>
-          <h4>Play hard</h4>
-        </div>
-      </v-card>
-    </div>
-    <div class="d-sm-flex d-md-none">
-      <v-card
-      
-        width="100%"
-        height="400px"
-        class="mobile d-flex justify-center align-center"
-      >
-        <v-row class="ma-10">
-          <v-col cols="12"
-            ><h3 class="font-style">Hello, I am</h3>
-            <h1 class="font-style">Svetlozar Radev</h1>
-            <h3 class="font-style">Full-Stack Developer</h3></v-col
-          >
-          <v-col cols="12">
-            <v-avatar size="80%">
-              <v-img
-                width="100px"
-              :src="image"
-              >
-              </v-img>
+        <v-col cols="12" md="7" class="text-left pb-10 pb-md-0">
+          <v-chip color="#00ff88" variant="outlined" class="mb-4 font-weight-bold text-wrap-safe">
+            Професионален Уеб Разработчик / Web Developer
+          </v-chip>
+
+          <h1 class="text-h3 text-md-h2 font-weight-black mb-4 leading-tight text-white">
+            Изграждане на модерни <span class="text-neon">Уеб Приложения</span> & Дигитални Решения
+          </h1>
+
+          <p class="text-grey text-body-1 mb-8 max-w-600">
+            Здравейте, аз съм Светлозар Радев — уеб разработчик. Създавам модерни уеб приложения с <strong>Vue.js</strong>, бизнес сайтове на <strong>WordPress</strong> и платформи за <strong>енергиен мониторинг</strong>.
+          </p>
+
+          <div class="buttons-container">
+            <v-btn size="large" color="#00ff88" class="text-black font-weight-bold text-capitalize px-6" href="#projects">
+              Виж Проектите
+            </v-btn>
+            <v-btn size="large" variant="outlined" class="text-capitalize px-6 text-white" href="https://github.com/RadevSvetlozar">
+              GitHub
+            </v-btn>
+          </div>
+        </v-col>
+
+        <v-col cols="12" md="4" class="d-flex justify-center position-relative">
+          <div class="tech-stack-visual">
+            <v-avatar size="200" class="border-neon shadow-lg">
+              <v-img :src="profileImg" />
             </v-avatar>
-          </v-col>
-        </v-row>
-      </v-card>
-    </div>
-    <v-icon class="icon" style="left: 480px; top: 15px; font-size: 100px"
-      >mdi-monitor-dashboard</v-icon
-    >
-    <v-icon
-      class="icon"
-      style="
-        font-size: 200px;
-        right: 300px;
-        bottom: 15px;
-        transform: rotate(0.05turn);
-      "
-      >mdi-card-account-details-outline</v-icon
-    >
-  </v-card>
+
+            <v-icon class="floating-icon icon-vue" color="#42b883" size="44">mdi-vuejs</v-icon>
+            <v-icon class="floating-icon icon-wp" color="#21759b" size="44">mdi-wordpress</v-icon>
+            <v-icon class="floating-icon icon-energy" color="#ffb703" size="44">mdi-code-json</v-icon>
+          </div>
+        </v-col>
+
+      </v-row>
+    </section>
+  </v-container>
 </template>
 
 <style scoped>
-.main{
-  background: rgb(207,241,181);
-background: linear-gradient(90deg, rgba(207,241,181,1) 0%, rgba(173,206,132,1) 46%, rgba(207,241,181,1) 95%);
-}
-.mobile{
-  background: rgb(222,226,252);
-background: radial-gradient(circle, rgba(222,226,252,1) 0%, rgba(88,91,136,0.5550814075630253) 98%);
-}
-.font-style {
-  font-family: "New Amsterdam", sans-serif;
-  font-weight: 400;
-  font-style: normal;
-}
-.name {
-  position: absolute;
-
-  font-family: "New Amsterdam", sans-serif;
-  font-weight: 400;
-  font-style: normal;
-}
-.slogan {
-  position: inherit;
-  left: 100px;
-  top: 125px;
-  font-family: "Pacifico", cursive;
-  font-weight: 400;
-  font-style: normal;
-  font-size: large;
-}
-.icon {
-  transform: rotate(-0.05turn);
-  position: absolute;
-
-  color: silver;
-  opacity: 0.5;
+/* Желязна софтуерна защита против преливане на екрана */
+.main-wrapper {
+  max-width: 100% !important;
+  overflow-x: hidden !important;
+  box-sizing: border-box !important;
 }
 
-.trapezoid1 {
-  background: rgb(222,226,252);
-  background: radial-gradient(circle, rgba(222,226,252,1) 0%, rgba(88,91,136,0.5550814075630253) 98%);
-  height: 500px;
+.text-neon { color: #00ff88; }
+.leading-tight { line-height: 1.2; }
+.max-w-600 { max-width: 600px; }
+
+.border-neon {
+  border: 4px solid #00ff88;
+}
+
+/* Безопасно подреждане на бутоните на телефон (на нов ред, ако няма място) */
+.buttons-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
   width: 100%;
-  position: absolute;
-  z-index: 2;
-  clip-path: polygon(51% 0, 100% 0%, 100% 100%, 23% 100%);
 }
 
-.image {
-  position: absolute;
-  top: 30%;
-  right: 50px;
-  width: 200px;
-  height: 200px;
-  clip-path: polygon(
-    50% 0%,
-    80% 10%,
-    100% 35%,
-    100% 70%,
-    80% 90%,
-    50% 100%,
-    20% 90%,
-    0% 70%,
-    0% 35%,
-    20% 10%
-  );
-}
-.image1 {
-  margin: 0 auto;
-  width: 100px;
-  height: 100px;
+@media (max-width: 600px) {
+  .buttons-container .v-btn {
+    width: 100%; /* На много малък телефон бутоните стават един под друг на цял ред за по-удобно кликане */
+  }
 }
 
-.trapezoid2 {
-  background: rgb(222,226,252);
-background: radial-gradient(circle, rgba(222,226,252,1) 0%, rgba(88,91,136,0.5550814075630253) 98%);
-  height: 500px;
+/* Корекция на визуалния контейнер, за да не чупи екрана */
+.tech-stack-visual {
+  position: relative;
+  padding: 30px;
+  max-width: 100%;
+}
+
+.floating-icon {
   position: absolute;
-  z-index: 2;
-  width: 100%;
-  clip-path: polygon(10% 18%, 10% 78%, 30% 17%);
+  animation: float 4s ease-in-out infinite;
+  background: #161b22;
+  padding: 8px;
+  border-radius: 50%;
+  border: 1px solid #30363d;
+  box-sizing: content-box;
+}
+
+/* Безопасни позиционирания (вече не излизат в "минусови" зони извън екрана) */
+.icon-vue { top: 0px; left: 0px; animation-delay: 0s; }
+.icon-wp { bottom: 0px; right: 0px; animation-delay: 1.3s; }
+.icon-energy { top: 40%; right: 0px; animation-delay: 2.5s; }
+
+/* Безопасен пренос на дълъг текст в чипа */
+.text-wrap-safe {
+  white-space: normal !important;
+  height: auto !important;
+  padding: 6px 12px !important;
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+  100% { transform: translateY(0px); }
 }
 </style>

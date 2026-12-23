@@ -1,191 +1,79 @@
 <script setup>
-import { reactive, ref, computed } from "vue";
-import { useGoTo } from "vuetify";
+import { reactive } from "vue";
+
 const certificates = reactive([
-  {
-    text: "Programming Basics with C# - October 2019",
-    link: "basic.jpg",
-    icon: "mdi-language-csharp",
-  },
-  {
-    text: "C# Fundamentals - January 2020",
-    link: "fundamental.jpg",
-    icon: "mdi-language-csharp",
-  },
-  {
-    text: "Databases Basics - MS SQL Server - May 2020",
-    link: "database_basic.jpg",
-    icon: "mdi-language-csharp",
-  },
-  {
-    text: "C# Advanced - May 2020",
-    link: "advanced.jpg",
-    icon: "mdi-language-csharp",
-  },
-  {
-    text: "Entity Framework Core - June 2020",
-    link: "EFjpg.jpg",
-    icon: "mdi-language-csharp",
-  },
-  {
-    text: "C# OOP - June 2020",
-    link: "oop.jpg",
-    icon: "mdi-language-csharp",
-  },
-  {
-    text: "C# Web Basics - September 2020",
-    link: "web_basics.jpg",
-    icon: "mdi-language-csharp",
-  },
-  {
-    text: "ASP.NET Core - October 2020",
-    link: "asp.jpg",
-    icon: "mdi-language-csharp",
-  },
-  {
-    text: "JS Advanced - January 2021",
-    link: "js_advanved.jpg",
-    icon: "mdi-language-csharp",
-  },
+  { text: "Programming Basics with C#", date: "October 2019", icon: "mdi-language-csharp", color: "#178600" },
+  { text: "C# Fundamentals", date: "January 2020", icon: "mdi-language-csharp", color: "#178600" },
+  { text: "Databases Basics - MS SQL Server", date: "May 2020", icon: "mdi-database", color: "#007acc" },
+  { text: "C# Advanced", date: "May 2020", icon: "mdi-language-csharp", color: "#178600" },
+  { text: "Entity Framework Core", date: "June 2020", icon: "mdi-layers-outline", color: "#512bd4" },
+  { text: "C# OOP", date: "June 2020", icon: "mdi-language-csharp", color: "#178600" },
+  { text: "C# Web Basics", date: "September 2020", icon: "mdi-web", color: "#178600" },
+  { text: "ASP.NET Core", date: "October 2020", icon: "mdi-microsoft-visualstudio", color: "#512bd4" },
+  { text: "JS Advanced", date: "January 2021", icon: "mdi-language-javascript", color: "#f7df1e" },
 ]);
-const cources = reactive([
-  {
-    text: "WPF Essentials",
-    link: "basic.jpg",
-    icon: "mdi-language-csharp",
-  },
-  { text: "VueJS", link: "basic.jpg", icon: "mdi-vuejs" },
-  { text: "Angular", link: "basic.jpg", icon: "mdi-angular" },
-  { text: "ExpressJS", link: "basic.jpg", icon: "mdi-nodejs" },
-  {
-    text: "HTML & CSS",
-    link: "basic.jpg",
-    icon: "mdi-language-html5",
-  },
-]);
-const getImgUrl = (imageNameWithExtension) =>
-  new URL(`../assets/${imageNameWithExtension}`, import.meta.url).href;
-const selectedCertificateLink = ref(certificates[0].link);
-const clickOnItem = (text) => {
-  goTo("#imgCont", options);
-  for (const certificate of certificates) {
-    if (certificate.text !== text) {
-      document.getElementById(certificate.text).style.zIndex = "1";
-    } else {
-      document.getElementById(certificate.text).style.zIndex = "10";
-    }
-  }
-};
 
-const goTo = useGoTo();
-
-const options = computed(() => {
-  return {
-    container: "#goto-container-example",
-    duration: 100,
-    easing: "easeInOutCubic",
-    offset: 0,
-  };
-});
+const courses = ["WPF Essentials", "VueJS", "Angular", "ExpressJS", "HTML & CSS"];
 </script>
+
 <template>
-  <v-card id="certificates" elevation="15" rounded="14" class="main mt-3 mb-3">
-    <v-icon
-      class="icon"
-      style="left: 510px; bottom: 150px; transform: rotate(0.05turn)"
-      >mdi-folder-text-outline</v-icon
-    >
+  <section id="certificates" class="py-15">
+    <h2 class="text-h3 font-weight-black mb-10 text-center">Сертификати & Курсове</h2>
+
     <v-row>
-      <v-col cols="12" md="6">
-        <v-card elevation="24" class="ma-3" rounded>
-          <v-list density="compact" color="red">
-            <v-list-header><h1 class="ma-2">Certificates</h1></v-list-header>
-            <v-list-item
-              v-for="(certificate, i) in certificates"
-              :key="i"
-              :value="certificate.text"
-              color="primary"
-              class="pa-2"
-              @click="clickOnItem(certificate.text)"
-            >
-              <template v-slot:prepend>
-                <v-icon :icon="certificate.icon"></v-icon>
-              </template>
-              <v-list-item-title v-text="certificate.text"></v-list-item-title>
-            </v-list-item>
-          </v-list>
-        </v-card>
-        <v-card elevation="24" class="ma-3" rounded>
-          <v-list density="compact">
-            <v-list-header><h1 class="ma-2">Cources</h1></v-list-header>
-            <v-list-item
-              v-for="(course, i) in cources"
-              :key="i"
-              :value="course.text"
-              color="primary"
-              class="pa-2"
-            >
-              <template v-slot:prepend>
-                <v-icon :icon="course.icon"></v-icon>
-              </template>
-              <v-list-item-title v-text="course.text"></v-list-item-title>
-            </v-list-item>
-          </v-list>
-        </v-card>
+      <v-col cols="12" md="8">
+        <v-row>
+          <v-col v-for="(cert, i) in certificates" :key="i" cols="12" sm="6">
+            <v-card color="#161b22" class="pa-4 border border-neutral-800 rounded-lg cert-card transition-all" elevation="2">
+              <div class="d-flex align-center">
+                <v-avatar color="#0b0f17" rounded="lg" size="48" class="mr-4">
+                  <v-icon :icon="cert.icon" :color="cert.color" size="28"></v-icon>
+                </v-avatar>
+                <div>
+                  <h4 class="text-body-1 font-weight-bold text-white leading-tight mb-1">{{ cert.text }}</h4>
+                  <span class="text-caption text-grey">{{ cert.date }}</span>
+                </div>
+              </div>
+            </v-card>
+          </v-col>
+        </v-row>
       </v-col>
-      <v-col cols="12" md="6" class="d-flex justify-start align-center">
-        <div id="imgCont" class="img-container">
-          <v-card
-            v-for="(certificate, i) in certificates"
-            :key="i"
-            elevation="20"
-            class="img border"
-            :style="{ left: i * 20 + 'px', top: i * 20 + 'px' }"
-            :id="certificate.text"
-          >
-            <v-img :src="getImgUrl(certificate.link)" cover></v-img>
-          </v-card>
-        </div>
+
+      <v-col cols="12" md="4">
+        <v-card color="#161b22" class="pa-6 border border-neutral-800 rounded-xl sticky-panel">
+          <h3 class="text-h5 font-weight-bold mb-4 text-neon">Допълнителни технологии</h3>
+          <p class="text-grey text-body-2 mb-6">Технологии и фреймуърци, през които съм преминал чрез специализирани курсове:</p>
+
+          <div class="d-flex flex-wrap gap-2">
+            <v-chip v-for="course in courses" :key="course" color="#00ff88" variant="tonal" class="font-weight-medium">
+              {{ course }}
+            </v-chip>
+          </div>
+        </v-card>
       </v-col>
     </v-row>
-  </v-card>
+  </section>
 </template>
+
 <style scoped>
-.main {
-  background: rgb(207, 241, 181);
-  background: linear-gradient(
-    90deg,
-    rgba(207, 241, 181, 1) 0%,
-    rgba(173, 206, 132, 1) 46%,
-    rgba(207, 241, 181, 1) 95%
-  );
-}
-.img-container {
-  position: relative;
+.text-neon { color: #00ff88; }
+.gap-2 { gap: 8px; }
 
-  width: 300px;
-  margin-right: 20%;
-  height: 550px;
+/* Ефект при посочване на сертификат */
+.cert-card:hover {
+  transform: translateY(-4px);
+  border-color: #00ff88 !important;
+  box-shadow: 0 4px 20px rgba(0, 255, 136, 0.1) !important;
 }
-.img {
-  position: absolute;
-  height: auto;
-  width: 60%;
-}
-.img:hover {
-  z-index: 15;
-}
-h1 {
-  font-family: "New Amsterdam", sans-serif;
-  font-weight: 400;
-  font-style: normal;
-}
-.icon {
-  font-size: 150px;
-  transform: rotate(-0.07turn);
-  position: absolute;
 
-  color: silver;
-  opacity: 0.6;
+.transition-all {
+  transition: all 0.3s ease-in-out;
+}
+
+@media (min-width: 960px) {
+  .sticky-panel {
+    position: sticky;
+    top: 100px;
+  }
 }
 </style>

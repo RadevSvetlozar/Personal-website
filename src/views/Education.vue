@@ -1,204 +1,58 @@
-<script setup></script>
-
 <template>
-  <v-card id="education">
-    <v-card
-      elevation="23"
-      color="transparent"
-      style="margin: auto"
-      width="100%"
-      
-    >
-      <svg width="100%" height="850px">
-        <line x1="23%" y1="5%" x2="70%" y2="100" stroke="black" />
-        <line x1="75%" y1="260" x2="75%" y2="100" stroke="black" />
-        <line x1="40%" y1="200" x2="80%" y2="300" stroke="black" />
-        <line x1="20%" y1="350" x2="40%" y2="250" stroke="black" />
-        <line x1="20%" y1="350" x2="70%" y2="450" stroke="black" />
-        <line x1="25%" y1="520" x2="60%" y2="480" stroke="black" />
-        <line x1="25%" y1="500" x2="74%" y2="610" stroke="black" />
-        <line x1="25%" y1="750" x2="74%" y2="630" stroke="black" />
-      </svg>
+  <section id="education" class="py-8 py-md-15 bg-dark-card rounded-xl px-4 px-md-6 my-10">
+    <h2 class="text-h4 text-md-h3 font-weight-black mb-6 mb-md-10 text-center">Професионалният ми път</h2>
 
-      <span class="dot born">
-        <h3>Born</h3>
-        <v-icon color="green">mdi-baby</v-icon>
-        <h4>1994</h4>
-      </span>
+    <!-- Използваме dynamic density спрямо екрана: на телефон става компактен -->
+    <v-timeline :density="$vuetify.display.mobile ? 'compact' : 'default'" side="end" align="start">
 
-      <span class="dot basic">
-        <h3>Primary</h3>
-        <h3>Education</h3>
-        <v-icon color="yellow">mdi-book-open-blank-variant-outline</v-icon>
-        <h4>2004</h4>
-      </span>
+      <!-- Събитие 1 -->
+      <v-timeline-item dot-color="orange" size="small">
+        <!-- Този слот се показва САМО на десктоп -->
+        <template v-if="!$vuetify.display.mobile" v-slot:opposite>
+          <span class="text-grey font-weight-bold">Днес</span>
+        </template>
 
-      <span class="dot average">
-        <h3>Higher</h3>
-        <h3>Education</h3>
-        <v-icon color="purple">mdi-cast-education</v-icon>
-        <h4>2013</h4>
-      </span>
+        <div class="mb-4">
+          <!-- На телефон показваме годината тук, за да не се чупи дизайна -->
+          <div v-if="$vuetify.display.mobile" class="text-grey font-weight-bold text-body-2 mb-1">Днес</div>
+          <h3 class="text-h6 font-weight-bold text-orange">Full-Stack Freelance & Energy Automation</h3>
+          <p class="text-body-2 text-grey">Разработване на частни бизнес проекти на WordPress и поддръжка на софтуер за енергийния сектор.</p>
+        </div>
+      </v-timeline-item>
 
-      <span class="dot electrican">
-        <h3>Electrican</h3>
-        <v-icon color="blue">mdi-lightning-bolt</v-icon>
-        <h4>2016</h4>
-      </span>
-      <span class="dot substation">
-        <h3>Power</h3>
-        <h3>Substation</h3>
-        <h3>Operator</h3>
-        <v-icon color="red">mdi-transmission-tower</v-icon>
-        <h4>2018</h4>
-      </span>
+      <!-- Събитие 2 -->
+      <v-timeline-item dot-color="cyan" size="small">
+        <template v-if="!$vuetify.display.mobile" v-slot:opposite>
+          <span class="text-grey font-weight-bold">2022 - Настояще</span>
+        </template>
 
-      <span class="dot master">
-        <h3>Master</h3>
-        <h3>Electrical</h3>
-        <h3>Engineer</h3>
-        <v-icon color="lime">mdi-account-hard-hat</v-icon>
-        <h4>2019</h4>
-      </span>
-      <span class="dot back">
-        <h3>Back-End</h3>
-        <h3>Dev C#</h3>
-        <v-icon color="red">mdi-code-greater-than-or-equal</v-icon>
-        <h4>2020</h4>
-      </span>
-      <span class="dot end">
-        <h3>Front-End</h3>
-        <h3>Dev VueJS</h3>
-        <v-icon color="cyan">mdi-google-chrome</v-icon>
-        <h4>2022</h4>
-      </span>
-      <span class="dot now mb-10">
-        <h3>Full-Stack</h3>
-        <h3>Dev</h3>
-        <v-icon color="orange">mdi-xml</v-icon>
-        <h4>Nowadays</h4>
-      </span>
-    </v-card>
-    <div
-      class="left-bar"
-      style="background-color: white; width: 150px; top: 400px"
-    ></div>
-    <div
-      class="left-bar"
-      style="background-color: #cdf7cd; width: 250px; top: 490px"
-    ></div>
-    <div
-      class="left-bar"
-      style="background-color: #8c705a; width: 170px; top: 560px"
-    ></div>
-    <div
-      class="right-bar"
-      style="background-color: #cdf7cd; width: 230px; top: 130px"
-    ></div>
-    <div
-      class="right-bar"
-      style="background-color: #8c705a; width: 200px; top: 230px"
-    ></div>
-    <div
-      class="right-bar"
-      style="background-color: white; width: 170px; top: 330px"
-    ></div>
-  </v-card>
+        <div class="mb-4">
+          <div v-if="$vuetify.display.mobile" class="text-grey font-weight-bold text-body-2 mb-1">2022 - Настояще</div>
+          <h3 class="text-h6 font-weight-bold text-cyan">Front-End Developer (VueJS)</h3>
+          <p class="text-body-2 text-grey">Професионално зает във фирма, изграждащ високопроизводителни уеб приложения с Vue екосистемата.</p>
+        </div>
+      </v-timeline-item>
+
+      <!-- Събитие 3 -->
+      <v-timeline-item dot-color="lime" size="small">
+        <template v-if="!$vuetify.display.mobile" v-slot:opposite>
+          <span class="text-grey font-weight-bold">2019</span>
+        </template>
+
+        <div class="mb-4">
+          <div v-if="$vuetify.display.mobile" class="text-grey font-weight-bold text-body-2 mb-1">2019</div>
+          <h3 class="text-h6 font-weight-bold text-lime">Магистър Електроинженер</h3>
+          <p class="text-body-2 text-grey">Завършено висше инженерно образование, даващо ми основата за IoT и енергийните системи за автоматизация.</p>
+        </div>
+      </v-timeline-item>
+
+    </v-timeline>
+  </section>
 </template>
 
 <style scoped>
-.right-bar {
-  position: absolute;
-  right: -50px;
-  height: 30px;
-  border-radius: 20px;
-  transform: rotate(0.1turn);
-  opacity: 0.6;
-  -webkit-box-shadow: 10px 10px 86px 0px rgba(0, 0, 0, 0.75);
-  -moz-box-shadow: 10px 10px 86px 0px rgba(0, 0, 0, 0.75);
-  box-shadow: 10px 10px 86px 0px rgba(0, 0, 0, 0.75);
-}
-.left-bar {
-  position: absolute;
-  left: -50px;
-  height: 30px;
-  border-radius: 20px;
-  transform: rotate(0.1turn);
-  opacity: 0.85;
-  -webkit-box-shadow: 10px 10px 86px 0px rgba(0, 0, 0, 0.75);
-  -moz-box-shadow: 10px 10px 86px 0px rgba(0, 0, 0, 0.75);
-  box-shadow: 10px 10px 86px 0px rgba(0, 0, 0, 0.75);
-}
-.now {
-  top: 650px;
-  left: 13%;
-  height: 180px;
-  width: 180px;
-}
-.end {
-  top: 550px;
-  left: 60%;
-  height: 140px;
-  width: 140px;
-}
-.back {
-  top: 470px;
-  left: 20%;
-  height: 140px;
-  width: 140px;
-}
-.master {
-  top: 370px;
-  left: 55%;
-  height: 130px;
-  width: 130px;
-}
-.substation {
-  top: 300px;
-  left: 50px;
-  height: 140px;
-  width: 140px;
-}
-.electrican {
-  top: 150px;
-  left: 30%;
-  height: 120px;
-  width: 120px;
-}
-.average {
-  top: 240px;
-  left: 65%;
-  height: 120px;
-  width: 120px;
-}
-.basic {
-  top: 70px;
-  left: 65%;
-  height: 120px;
-  width: 120px;
-}
-.born {
-  top: 20px;
-  left: 20%;
-  height: 100px;
-  width: 100px;
-}
-
-.dot {
-  background-color: white;
-  border-radius: 50%;
-  border: 2px dashed silver;
-  display: inline-block;
-  position: absolute;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  -webkit-box-shadow: 10px 10px 86px 0px rgba(0, 0, 0, 0.75);
-  -moz-box-shadow: 10px 10px 86px 0px rgba(0, 0, 0, 0.75);
-  box-shadow: 10px 10px 86px 0px rgba(0, 0, 0, 0.75);
-}
-h2 {
-  color: white;
+.bg-dark-card {
+  background-color: #161b22;
+  border: 1px solid #30363d;
 }
 </style>

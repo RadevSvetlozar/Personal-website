@@ -1,41 +1,26 @@
-<script setup>
-import { watch, reactive, computed, ref, onMounted, onUnmounted } from "vue";
-
-const scrollIndex = ref(0);
-
-const scrollTo = (index) => {
-  scrollIndex.value = index;
-  window.scrollTo(100, window.innerHeight * index);
-};
-</script>
 <template>
-  <div
-    style="height: 150px; "
-    class="d-flex align-center main"
-  >
-    <v-row class="d-flex justify-center">
-      <v-col class="d-flex-column align-start" cols="5"
-        ><h2>Powered by Svetlozar Radev</h2>
-        <h4>Full-Stack developer</h4>
-        <h4>© 2024 All rights reserved.</h4>
+  <v-footer class="bg-transparent pt-15 pb-8 border-t border-neutral-800 mt-15 px-0">
+    <v-row class="justify-space-between align-center">
+      <v-col cols="12" sm="6" class="text-center text-sm-left">
+        <div class="text-h6 font-weight-bold text-white mb-1">Светлозар Радев</div>
+        <p class="text-body-2 text-grey mb-2">Софтуерен инженер & Електроинженер</p>
+        <span class="text-caption text-grey-darken-2">© 2026 Всички права запазени. Built with Vue 3 & Vuetify</span>
       </v-col>
-      <v-divider vertical></v-divider>
-      <v-col class="d-flex align-end" cols="5"
-        ><h2>Love your job, learn more skills</h2></v-col
-      >
+
+      <v-col cols="12" sm="6" class="text-center text-sm-right mt-4 mt-sm-0">
+        <div class="text-body-1 font-italic text-grey-lighten-1 mb-2">
+          "Никога не спирай да надграждаш уменията си."
+        </div>
+        <div class="d-flex justify-center justify-sm-end gap-3">
+          <v-btn icon="mdi-github" variant="text" size="small" href="https://github.com/RadevSvetlozar" target="_blank"></v-btn>
+        </div>
+      </v-col>
     </v-row>
-  </div>
+  </v-footer>
 </template>
 
 <style scoped>
-.main{
-  background: rgb(207,241,181);
-  background: linear-gradient(90deg, rgba(207,241,181,1) 0%, rgba(173,206,132,1) 46%, rgba(207,241,181,1) 95%);
-}
-h2, h4 {
-  font-family: "New Amsterdam", sans-serif;
-  font-weight: 400;
-  font-style: normal;
-  color: rgba(88,91,136);
+.gap-3 {
+  gap: 12px;
 }
 </style>
