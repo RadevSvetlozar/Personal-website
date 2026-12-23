@@ -4,6 +4,7 @@ import barber from "../assets/ursabarbershop.png";
 import raklata from "../assets/raklatanababa.png";
 import cityspot from "../assets/svetlozar-radev-cityspot.webp";
 
+import elena from "../assets/elena-dobreva.svg";
 import plantspot from "../assets/plantspot.webp";
 import malini from "../assets/malini.png";
 import zdravets from "../assets/zdravets.webp";
@@ -32,6 +33,17 @@ const projects = ref([
     badge: "Industrial Tech",
     badgeColor: "#ffb703",
     tags: ["Vue 3", "C# / .NET Core", "SCADA Integration"],
+  },
+  {
+    title: "Елена Добрева – акварел и илюстрация",
+    description: "Интерактивен скицник, който разказва историята на художничката глава по глава. В галерията всяка творба може да се разгледа отблизо.",
+    image: elena,
+    link: "http://svetlozarr15.sg-host.com/",
+    btnText: "Преглед на сайта →",
+    category: "web",
+    badge: "Артистично портфолио",
+    badgeColor: "#e5896b",
+    tags: ["SVG", "Tailwind CSS", "JavaScript"],
   },
   {
     title: "PlantSpot BG",

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 460">
+<svg x="0" width="400" height="460" preserveAspectRatio="xMidYMid slice" viewBox="0 0 400 480" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="gSunset" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#F6C89F" />
+                <stop offset="48%" stop-color="#E5896B" />
+                <stop offset="72%" stop-color="#6B5B7B" />
+                <stop offset="100%" stop-color="#2D3551" />
+              </linearGradient>
+            </defs>
+            <rect width="400" height="480" fill="url(#gSunset)" />
+            <circle cx="200" cy="210" r="68" fill="#FFF0CF" opacity="0.92" />
+            <!-- Далечни планини -->
+            <path d="M0 290 Q 90 220, 195 270 T 400 250 L400 480 L0 480 Z" fill="#463E59" opacity="0.88" />
+            <path d="M0 325 Q 130 270, 260 320 T 400 300 L400 480 L0 480 Z" fill="#2A3248" />
+            <!-- Отражение във водата -->
+            <rect x="0" y="340" width="400" height="140" fill="#1F263A" opacity="0.9" />
+            <ellipse cx="200" cy="368" rx="64" ry="8" fill="#F9D5A7" opacity="0.45" />
+            <ellipse cx="200" cy="395" rx="46" ry="5" fill="#F9D5A7" opacity="0.3" />
+            <ellipse cx="200" cy="422" rx="28" ry="3.5" fill="#F9D5A7" opacity="0.2" />
+          </svg>
+<svg x="400" width="400" height="460" preserveAspectRatio="xMidYMid slice" viewBox="0 0 400 460" xmlns="http://www.w3.org/2000/svg">
+            <rect width="400" height="460" fill="#F3ECE0" />
+            <circle cx="240" cy="180" r="115" fill="#C9D9C5" opacity="0.72" />
+            <circle cx="145" cy="295" r="78" fill="#E8C9AE" opacity="0.6" />
+            <!-- Стъбло и листа -->
+            <path d="M180 430 C 175 300, 215 210, 200 75" stroke="#2D4234" stroke-width="4" fill="none" stroke-linecap="round" />
+            <path d="M188 300 C 130 280, 95 235, 118 205 C 155 215, 178 265, 188 300 Z" fill="#4E6F57" />
+            <path d="M196 245 C 260 225, 295 178, 272 148 C 232 162, 208 212, 196 245 Z" fill="#63876A" />
+            <path d="M195 175 C 142 150, 118 110, 142 84 C 174 100, 190 142, 195 175 Z" fill="#3D5944" />
+            <!-- Златисти цветове -->
+            <circle cx="200" cy="75" r="22" fill="#D9A441" />
+            <circle cx="200" cy="75" r="9" fill="#FAF3E0" />
+            <circle cx="268" cy="112" r="8" fill="#C96F4A" opacity="0.85" />
+          </svg>
+<svg x="800" width="400" height="460" preserveAspectRatio="xMidYMid slice" viewBox="0 0 400 480" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="gNight" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#17203A" />
+                <stop offset="100%" stop-color="#354266" />
+              </linearGradient>
+            </defs>
+            <rect width="400" height="480" fill="url(#gNight)" />
+            <!-- Полумесец -->
+            <path d="M245 105 A 54 54 0 1 0 245 210 A 42 42 0 1 1 245 105 Z" fill="#F6D58E" />
+            <!-- Хълмове -->
+            <path d="M0 330 Q 120 275, 255 340 T 400 320 L400 480 L0 480 Z" fill="#11172B" />
+            <circle cx="95" cy="115" r="3" fill="#F6D58E" />
+            <circle cx="145" cy="70" r="2" fill="#F6D58E" />
+            <circle cx="315" cy="90" r="2.5" fill="#F6D58E" />
+            <circle cx="80" cy="210" r="2" fill="#F6D58E" />
+            <circle cx="330" cy="235" r="3" fill="#F6D58E" />
+            <!-- Пътека от светлина -->
+            <path d="M185 480 C 190 420, 220 390, 210 345" stroke="#F6D58E" stroke-width="2" stroke-dasharray="4 6" fill="none" opacity="0.7" />
+          </svg>
+</svg>
