@@ -4,6 +4,7 @@ import barber from "../assets/ursabarbershop.png";
 import raklata from "../assets/raklatanababa.png";
 import cityspot from "../assets/svetlozar-radev-cityspot.webp";
 
+import dearly from "../assets/dearly.webp";
 import elena from "../assets/elena-dobreva.svg";
 import plantspot from "../assets/plantspot.webp";
 import malini from "../assets/malini.png";
@@ -33,6 +34,17 @@ const projects = ref([
     badge: "Industrial Tech",
     badgeColor: "#ffb703",
     tags: ["Vue 3", "C# / .NET Core", "SCADA Integration"],
+  },
+  {
+    title: "Dearly – ръчно изработени кожени дневници",
+    description: "В онлайн ателието на Dearly посетителите създават свой дневник от естествена кожа, като избират принт, формат A5 или A6, ластик и висулка.",
+    image: dearly,
+    link: "https://svetlozarr16.sg-host.com/",
+    btnText: "Преглед на сайта →",
+    category: "web",
+    badge: "Продуктов конфигуратор",
+    badgeColor: "#701e35",
+    tags: ["Astro", "JavaScript", "UI/UX"],
   },
   {
     title: "Елена Добрева – акварел и илюстрация",
@@ -94,15 +106,15 @@ const projects = ref([
   {
     title: "Раклата на баба",
     description:
-      "Електронен магазин за ръчно изработени подаръци и традиционни български бродерии. Разработен с фокус върху бързо зареждане, интуитивен потребителски интерфейс и адаптивен дизайн за мобилни устройства.",
+      "Сайт за ръчна бродерия и персонализирани подаръци. Посетителите могат да търсят изделия в каталога, да четат за българските шевици в блога и да поръчат по телефон или чат.",
     image: raklata,
     icon: null,
-    link: "https://raklatanababa.com/",
+    link: "https://www.raklatanababa.com/",
     btnText: "Преглед на сайта →",
     category: "web",
-    badge: "Custom WordPress",
-    badgeColor: "#21759b",
-    tags: ["WordPress", "UI/UX", "Store"],
+    badge: "Astro",
+    badgeColor: "#673ab7",
+    tags: ["Astro", "UI/UX", "SEO"],
   },
   {
     title: "CitySpot BG",

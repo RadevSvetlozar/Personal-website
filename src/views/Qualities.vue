@@ -27,8 +27,8 @@ const skills = [
   {
     title: "Електронна търговия",
     icon: "mdi-cart-outline",
-    description: "За Malini и „Раклата на баба“ изграждам онлайн магазини с продуктови категории и поръчки през сайта. В Ursa BarberShop клиентите могат да резервират час онлайн.",
-    tools: ["WordPress", "WooCommerce", "HTML5", "CSS3", "SEO"],
+    description: "В Malini клиентите поръчват онлайн. За „Раклата на баба“ създадох каталог с търсачка и възможност за поръчка по телефон или чат. В Ursa BarberShop клиентите могат да резервират час онлайн.",
+    tools: ["WordPress", "WooCommerce", "Astro", "HTML5", "CSS3", "SEO"],
   },
   {
     title: "Тестване и публикуване",
